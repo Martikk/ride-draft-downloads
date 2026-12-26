@@ -13,7 +13,7 @@
 <div class="row"><label for="speed">Your speed</label><span id="kph"></span></div><input type="range" id="speed" min="38" max="55" value="43">
 <p>Try changing the gap or speed. This demo assumes constant speeds. The app also estimates power and accounts for terrain.</p></article></section>
 <div id="downloads"><div class="row"><strong>Download Ride Draft</strong><span id="status" role="status">Checking releases…</span></div><p class="row"><a id="mac">macOS · Apple silicon</a><a id="win">Windows · x64</a></p><a href="https://github.com/Martikk/ride-draft-downloads/releases">All releases and checksums ↗</a></div>
-<details id="setup"><summary>How do I start a ride?</summary><p>On a Mac, open the disk image and drag Ride Draft into Applications. On Windows, run Setup. Try Replay first. For live data, configure a separate monitor account in Settings and select your rider. Set your own weight and critical power before using race estimates.</p></details>
+<p>Preview builds · Mac uses an ad hoc signature without notarization. The Windows package is unsigned and has not been tested on Windows. Your system may block launch.</p><details id="setup"><summary>How do I start a ride?</summary><p>On a Mac, unzip the archive and drag Ride Draft into Applications. On Windows, extract the entire ZIP, then open Ride Draft.exe inside the Ride-Draft folder. Try Replay first. For live data, configure a separate monitor account in Settings and select your rider. Set your own weight and critical power before using race estimates.</p></details>
 <details><summary>How do I move or restore the overlay?</summary><p>Press Command + Shift + L on Mac or Ctrl + Shift + L on Windows to unlock the overlay. Use the same modifiers with H to show or hide it, or O for settings. Press R with the overlay focused to toggle Race Assistant.</p></details>
 <details><summary>Does Ride Draft control my trainer?</summary><p>No. It displays estimates and ride telemetry. Follow and Ride On are manual actions. Estimates depend on the available route and rider data.</p></details>
 </main><footer>Ride Draft · Independent project, unaffiliated with Zwift.<a href="https://github.com/Martikk/ride-draft-downloads/issues">Report an issue ↗</a></footer>
@@ -33,9 +33,9 @@ async function releases(){
  if(r.status===404){el('status').textContent='First release pending';return}
  if(!r.ok)throw Error();
  const data=await r.json();
- for(const [id,pattern] of [['mac',/^Ride-Draft-[\d.]+-arm64\.dmg$/],['win',/^Ride-Draft-Setup-[\d.]+\.exe$/]]){
+ for(const [id,pattern] of [['mac',/^Ride-Draft-[\d.]+-arm64\.zip$/],['win',/^Ride-Draft-[\d.]+-win-x64\.zip$/]]){
  const file=data.assets.find(a=>pattern.test(a.name)&&a.size>0&&a.state==='uploaded');
- if(file){el(id).href='https://github.com/Martikk/ride-draft-downloads/releases/download/'+encodeURIComponent(data.tag_name)+'/'+file.name;el(id).textContent+=' ↓ '+Math.ceil(file.size/1048576)+' MB'}
+ if(file){el(id).href='https://github.com/Martikk/ride-draft-downloads/releases/download/'+encodeURIComponent(data.tag_name)+'/'+file.name;el(id).textContent+=' ZIP ↓ '+Math.ceil(file.size/1048576)+' MB'}
  }
  el('status').textContent=data.tag_name;
 }
