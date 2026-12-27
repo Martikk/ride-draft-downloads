@@ -29,15 +29,16 @@ function draw(){
 }
 document.addEventListener('input',draw);draw();
 async function releases(){
- const r=await fetch('https://api.github.com/repos/Martikk/ride-draft-downloads/releases/latest');
+ const r=await fetch('https://api.github.com/repos/Martikk/ride-draft-downloads/releases?per_page=10');
  if(r.status===404){el('status').textContent='First release pending';return}
  if(!r.ok)throw Error();
- const data=await r.json();
+ const data=(await r.json()).find(d=>!d.draft&&d.assets.some(a=>a.name.startsWith('Ride-Draft-')&&a.state==='uploaded'));
+ if(!data){el('status').textContent='First release pending';return}
  for(const [id,pattern] of [['mac',/^Ride-Draft-[\d.]+-arm64\.zip$/],['win',/^Ride-Draft-[\d.]+-win-x64\.zip$/]]){
  const file=data.assets.find(a=>pattern.test(a.name)&&a.size>0&&a.state==='uploaded');
  if(file){el(id).href='https://github.com/Martikk/ride-draft-downloads/releases/download/'+encodeURIComponent(data.tag_name)+'/'+file.name;el(id).textContent+=' ZIP ↓ '+Math.ceil(file.size/1048576)+' MB'}
  }
- el('status').textContent=data.tag_name;
+ el('status').textContent=data.tag_name+(data.prerelease?' · Preview':'');
 }
 releases().catch(()=>el('status').textContent='Check available files under All releases');
 </script></html>
