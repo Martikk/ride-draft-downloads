@@ -1,31 +1,63 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ride Draft · Racing overlay for Zwift</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0b1016;color:#f6f5ef;font:17px/1.5 system-ui,sans-serif}main,header,footer{width:min(1160px,90%);margin:auto}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid #33414a}strong{font-weight:900;letter-spacing:-1px;font-size:23px}i,b,small{color:#ff913c}a{color:inherit;text-underline-offset:5px}nav,footer{font-size:14px}section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:9vh 0}h1{font-size:clamp(55px,6.6vw,100px);line-height:.96;letter-spacing:-.075em;margin:24px 0}p,footer{color:#b8c4d0}small,label{font: bold 13px monospace;letter-spacing:.1em;text-transform:uppercase}article{border:1px solid #3f505e;background:linear-gradient(140deg,#1d2b38,#10171f);padding:6%;border-radius:20px;box-shadow:0 30px 90px #0005}svg{width:100%;margin:20px 0}output{font:bold clamp(35px,4vw,64px) monospace}input{width:100%;accent-color:#ff913c;cursor:pointer}#downloads{border-block:1px solid #33414a;padding:35px 0}#downloads a{background:#ff913c;color:#10151b;padding:14px 20px;text-decoration:none;font-weight:700;border-radius:8px}#downloads a:not([href]){color:#bcc8d1;background:#202932}details{border-bottom:1px solid #33414a;padding:20px 0}summary{cursor:pointer;font-weight:bold}footer{padding:35px 0}a:hover,summary:hover{color:#ffa953}@media(max-width:780px){section{display:block;padding:40px 0}article{margin-top:34px}nav{font-size:13px}#downloads a{width:100%}}
-</style>
-<header><strong><i>///</i> Ride Draft</strong><nav><a href="#downloads">Downloads</a><a href="#setup">Setup</a></nav></header>
-<main><section><div><small>Desktop overlay for Zwift</small><h1>Can you<br>close <i>the gap?</i></h1><p>See the power needed to catch a group, track your draft savings and check the next climb while you ride. You control the bike.</p></div>
-<article><div class="row"><small>Chase simulator</small><span>Example · flat road</span></div>
-<div class="row"><output id="eta">1:00</output><span>to catch · <b>40 km/h</b> group</span></div>
-<svg viewBox="0 0 440 118" role="img" aria-label="Distance to group over time"><path stroke="#40505f" d="M0 10H440M0 58H440M0 106H440"/><path id="area" fill="#ff913c22"/><path id="line" fill="none" stroke="#ff913c" stroke-width="4"/><circle id="end" r="6" fill="#ff913c"/></svg>
-<div class="row"><label for="gap">Gap</label><span id="meters"></span></div><input type="range" id="gap" min="10" max="150" value="50">
-<div class="row"><label for="speed">Your speed</label><span id="kph"></span></div><input type="range" id="speed" min="38" max="55" value="43">
-<p>Try changing the gap or speed. This demo assumes constant speeds. The app also estimates power and accounts for terrain.</p></article></section>
-<div id="downloads"><div class="row"><strong>Download Ride Draft</strong><span id="status" role="status">v2.1.2 · Preview</span></div><p class="row"><a id="mac" href="https://github.com/Martikk/ride-draft-downloads/releases/download/v2.1.2/Ride-Draft-2.1.2-arm64.zip">macOS · Apple silicon ZIP ↓ 281 MB</a><a id="win" href="https://github.com/Martikk/ride-draft-downloads/releases/download/v2.1.2/Ride-Draft-2.1.2-win-x64.zip">Windows · x64 ZIP ↓ 379 MB</a></p><a href="https://github.com/Martikk/ride-draft-downloads/releases">All releases and checksums ↗</a></div>
-<p>Preview builds · Mac uses an ad hoc signature without notarization. The Windows package is unsigned and has not been tested on Windows. Your system may block launch.</p><details id="setup"><summary>How do I start a ride?</summary><p>On a Mac, unzip the archive and drag Ride Draft into Applications. On Windows, extract the entire ZIP, then open Ride Draft.exe inside the Ride-Draft folder. Try Replay first. For live data, configure a separate monitor account in Settings and select your rider. Set your own weight and critical power before using race estimates.</p></details>
-<details><summary>How do I move or restore the overlay?</summary><p>Press Command + Shift + L on Mac or Ctrl + Shift + L on Windows to unlock the overlay. Use the same modifiers with H to show or hide it, or O for settings. Press R with the overlay focused to toggle Race Assistant.</p></details>
-<details><summary>Does Ride Draft control my trainer?</summary><p>No. It displays estimates and ride telemetry. Follow and Ride On are manual actions. Estimates depend on the available route and rider data.</p></details>
-</main><footer>Ride Draft · Independent project, unaffiliated with Zwift.<a href="https://github.com/Martikk/ride-draft-downloads/issues">Report an issue ↗</a></footer>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ride Draft — Race overlay for Zwift</title>
+<meta name="description" content="See how many watts it could take to close the gap in Zwift. Compare chase times, monitor the draft and plan your next effort on Mac and Windows.">
+<meta name="theme-color" content="#0b1016"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<nav><div class="wrap row"><a class="logo" href="#"><svg viewBox="0 0 42 30" aria-hidden="true"><path fill="currentColor" d="M0 26 14 4h8L8 26zm12 0L26 4h15L27 26h-9l9-14-4 3-7 11z"/></svg>RIDE DRAFT</a><div class="navlinks"><a href="#tour">Race guide</a><a href="#setup">Setup</a><a href="#keys">Shortcuts</a></div><a class="cta" href="#downloads">Download ↓</a></div></nav>
+<main>
+<div class="hero">
+<div class="wrap lead">
+<div class="intro"><div class="label">Race overlay for Zwift</div><h1>Close<br>the <em>gap.</em></h1>
+<p>See how long it’ll take to catch the next group and how many watts a faster chase could cost.</p>
+<a class="cta" href="#downloads">Get Ride Draft ↓</a><a class="tourlink" href="#tour">See it in action →</a>
+<div class="note">macOS & Windows · Preview 2.1.2</div></div>
+<div class="panelwrap"><div class="glass" inert><section class="rd-hud Standard" aria-label="Race Assistant"><header style="color:#ffb65a"><b>CHASE</b><small>UNLOCKED</small><button aria-label="Hide race assistant">×</button></header><div class="rd-line"><button>‹</button><button>50 m · 1 rider</button><button>›</button><button>Pin</button></div><div class="rd-main"><b>1:18</b><span>at 375 W<br/>Steady · 40.0 km/h</span></div><div class="rd-grid"><button aria-pressed="false"><small>ECO</small><b>365 W</b>1:30<small>4.0 kJ</small></button><button aria-pressed="true"><small>BALANCED</small><b>440 W</b>0:45<small>5.4 kJ</small></button><button aria-pressed="false"><small>ATTACK</small><b>525 W*</b>0:30<small>6.5 kJ</small></button></div><small>* Add 80 W for first 5 s</small></section></div><small>Race Assistant • sample data</small></div>
+</div></div>
+<div class="wrap">
+<section id="tour"><div class="label">Inside the overlay</div><h2>Three decisions on the road.</h2>
+<div class="tourgrid">
+<div id="choices">
+<button aria-pressed="true" data-index="0"><strong>01 &nbsp; Which wheel should I chase?</strong><span>Open Groups. The rider ahead is 5 seconds up the road. At the current effort, catching them could take 1:18. Select the rider and choose Pin target.</span></button>
+<button aria-pressed="false" data-index="1"><strong>02 &nbsp; Can I get there in a minute?</strong><span>Open Catch in the rider profile. In this example, 400 W closes 50 m in a minute. Allow two minutes and the estimate falls to 350 W.</span></button>
+<button aria-pressed="false" data-index="2"><strong>03 &nbsp; Can I ease off?</strong><span>Check HOLD after contact. Here the monitor hasn’t confirmed a draft, so the 290–322 W range is for riding solo at 40 km/h. Watch the gap before easing off.</span></button>
+</div>
+<figure><div id="scene"><img src="./hero.webp" alt="Zwift rider approaching a coastal town" width="1400" height="860"><div class="glass" inert><section class="widget groups" aria-label="Groups"><header class="w-head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><circle cx="9" cy="8" r="3"></circle><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"></path><circle cx="17" cy="9" r="2.4"></circle><path d="M16 14.2c2.8.2 5 1.7 5 4.8"></path></svg><span class="w-title">Groups</span><span class="groups-tools"><button class="mini" aria-label="Show gaps as distance" title="Toggle time / distance">s</button></span></header><div class="sauce-groups-rail"><button class="sauce-athlete-count">2 ATHLETES</button><div class="sauce-groups-list"><div class="sauce-group-row" style="cursor:pointer"><span class="sauce-group-gap num">−5 s</span><button class="sauce-group-node" aria-label="Show 1 rider">R</button><button class="sauce-group-copy is-profile" title="Open ZwiftPower profile"><b class="num">~4.1 W/kg · 60s 400 W · 1:18</b><span>Rival · 40 km/h</span></button></div><div class="sauce-group-row is-watched" style="cursor:pointer"><span class="sauce-group-gap num"></span><button class="sauce-group-node" aria-label="Show 1 rider">YOU</button><button class="sauce-group-copy" title="Open group details"><b class="num">~4.1 W/kg · solo</b><span>Rider · 40 km/h</span></button></div></div></div></section></div></div><figcaption id="caption" aria-live="polite">01 / 03 &nbsp; Groups · sample data</figcaption></figure></div>
+<p class="fine">Zwift ride screenshots with sample overlays rendered from Ride Draft. Estimates change with speed, slope and rider settings. Ride Draft never steers or controls your trainer.</p>
+<template id="catch"><details open=""><summary>Catch · 1:18 · <button>Pin target</button></summary><p>375 W now · Bridge · 525 W · 30 s (+80 W first 5s)</p><div class="rd-tbl"><span>0:10 <b>Above capacity</b></span><span>0:15 <b>Above capacity</b></span><span>0:20 <b>Above capacity</b></span><span>0:30 <b>545 W</b></span><span>0:45 <b>440 W</b></span><span>1:00 <b>400 W</b></span><span>1:30 <b>365 W</b></span><span>2:00 <b>350 W</b></span><span>3:00 <b>340 W</b></span><span>5:00 <b>330 W</b></span></div></details></template><template id="hold"><section class="rd-hud Standard" aria-label="Race Assistant"><header style="color:#ffb65a"><b>HOLD</b><small>UNLOCKED</small><button aria-label="Hide race assistant">×</button></header><div class="rd-main"><b>290–322 W</b><span>Solo speed<br/>40.0 km/h</span></div><p><small>313 W · 0.0% · 30s avg 313 W · peak 313 W</small>375 W now · Draft unknown</p><div class="rd-bar"><div style="width:100%"></div></div><small>W′ 18.0 kJ · 100% </small></section></template>
+</section>
+<section id="try"><div><div class="label">Try a chase</div><h2>How long to catch?</h2><p>Move the sliders to see what a small speed difference means. The group rides at 40 km/h. This demo holds both speeds constant. The desktop app also models power and terrain.</p></div>
+<div class="calc"><div class="row"><strong>Catch time</strong><output id="eta" aria-live="polite">1:00</output></div>
+<label for="gap" class="row">Distance ahead <b id="meters">50 m</b></label><input id="gap" type="range" min="10" max="150" value="50">
+<label for="speed" class="row">Your speed <b id="kph">43 km/h</b></label><input id="speed" type="range" min="38" max="55" value="43"></div></section>
+<section id="downloads"><div class="label">Desktop preview • v2.1.2</div><h2>Download Ride Draft.</h2>
+<p>Try Replay first. Live mode requires a second Zwift account for monitoring.</p>
+<div class="platforms"><div><a class="cta" href="https://github.com/Martikk/ride-draft-downloads/releases/download/v2.1.2/Ride-Draft-2.1.2-arm64.zip">↓ &nbsp; macOS · Apple silicon</a><p>ZIP · 281 MB</p>Unzip and drag Ride Draft into Applications. Tested for startup on Mac. Ad hoc signed, without Apple notarization.</div>
+<div><a class="cta" href="https://github.com/Martikk/ride-draft-downloads/releases/download/v2.1.2/Ride-Draft-2.1.2-win-x64.zip">↓ &nbsp; Windows · x64</a><p>ZIP · 379 MB</p>Extract the entire folder and open Ride Draft.exe. This unsigned preview hasn’t been tested on Windows.</div></div>
+<p class="fine">Your operating system may block these builds. Check the archive against <a href="https://github.com/Martikk/ride-draft-downloads/releases/download/v2.1.2/SHA256SUMS.txt">SHA256SUMS.txt</a> before opening. <a href="https://github.com/Martikk/ride-draft-downloads/releases/tag/v2.1.2">Release notes ↗</a></p></section>
+<section id="setup"><div class="label">Getting started</div><h2>Your first ride.</h2>
+<details open><summary>1 &nbsp; Arrange the overlay in Replay</summary><p>Open Ride Draft and choose Replay. Unlock the overlay with Command + Shift + L on Mac or Ctrl + Shift + L on Windows. Move the widgets clear of the Zwift controls. Lock again to pass clicks through to Zwift.</p></details>
+<details><summary>2 &nbsp; Connect to a live ride</summary><p>Start riding with your main Zwift account. In Ride Draft, open Settings → Monitor account. Enter the main and separate monitor account details in the desktop app, then click Start monitor. Check the monitor status before choosing a rider. Never enter Zwift credentials on this website.</p></details>
+<details><summary>3 &nbsp; Set your power and pin a rider</summary><p>Under Race Assistant, set your weight, critical power (CP) and work capacity above CP (W′). Unlock the overlay and open a rider in Groups. Pin the target to follow their gap. If the gradient disagrees with Zwift, treat the power estimate with caution.</p></details>
+<details id="keys"><summary>Keyboard shortcuts & troubleshooting</summary><p>Hold Command + Shift on Mac or Ctrl + Shift on Windows, then press <kbd>L</kbd> to lock or unlock, <kbd>H</kbd> to show or hide the overlay, or <kbd>O</kbd> for settings.</p><p>With the unlocked overlay focused, press <kbd>R</kbd> to restore Race Assistant, <kbd>[</kbd> or <kbd>]</kbd> to switch riders, <kbd>P</kbd> to pin, <kbd>X</kbd> to clear and <kbd>I</kbd> for the profile. If a profile has missing fields, check the monitor connection. Some riders have no historical data available.</p></details>
+</section>
+<footer class="row">Ride Draft · Independent project, unaffiliated with Zwift.<a href="https://github.com/Martikk/ride-draft-downloads/issues">Report an issue ↗</a></footer>
+</div></main>
 <script>
-const el=id=>document.getElementById(id);
-function draw(){
- const gap=+el('gap').value,speed=+el('speed').value,seconds=Math.round(3.6*gap/(speed-40));
- el('meters').textContent=gap+' m';el('kph').textContent=speed+' km/h';
- el('eta').textContent=speed>40?Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):'No catch';
- const x=speed>40?Math.min(432,8+424*seconds/180):432,y=106-.55*gap,z=Math.min(106,Math.max(7,y+.55*(speed-40)*50));
- const path='M8 '+y+' L'+x+' '+z;
- el('line').setAttribute('d',path);el('area').setAttribute('d',path+' V106 H8Z');el('end').setAttribute('cx',x);el('end').setAttribute('cy',z)
+const byId=id=>document.getElementById(id),scene=byId('scene'),screen=scene.querySelector('.glass'),photo=scene.querySelector('img');
+const content=[screen.innerHTML,byId('catch').innerHTML,byId('hold').innerHTML],buttons=document.querySelectorAll('#choices button');
+buttons.forEach((button,i)=>button.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ screen.innerHTML=content[i];photo.src=['./hero.webp','./climb.webp','./hold.webp'][i];photo.alt=['Coastal road','Mountain pass','City race course'][i]+' in Zwift';
+ byId('caption').textContent='0'+(i+1)+' / 03   '+['Groups','Catch','Hold'][i]+' · sample data';
+});
+function recalc(){
+ const distance=+byId('gap').value,v=+byId('speed').value,t=Math.round(distance*3.6/(v-40));
+ byId('meters').textContent=distance+' m';byId('kph').textContent=v+' km/h';
+ byId('eta').textContent=v>40?Math.floor(t/60)+':'+String(t%60).padStart(2,'0'):v===40?'Same pace':'Falling back'
 }
-document.addEventListener('input',draw);draw();
-</script></html>
+document.addEventListener('input',recalc);recalc();
+document.querySelector('a[href="#keys"]').onclick=()=>byId('keys').open=true;
+</script></body></html>
