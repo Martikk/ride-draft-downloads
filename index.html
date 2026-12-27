@@ -12,7 +12,7 @@
 <div class="row"><label for="gap">Gap</label><span id="meters"></span></div><input type="range" id="gap" min="10" max="150" value="50">
 <div class="row"><label for="speed">Your speed</label><span id="kph"></span></div><input type="range" id="speed" min="38" max="55" value="43">
 <p>Try changing the gap or speed. This demo assumes constant speeds. The app also estimates power and accounts for terrain.</p></article></section>
-<div id="downloads"><div class="row"><strong>Download Ride Draft</strong><span id="status" role="status">Checking releases…</span></div><p class="row"><a id="mac">macOS · Apple silicon</a><a id="win">Windows · x64</a></p><a href="https://github.com/Martikk/ride-draft-downloads/releases">All releases and checksums ↗</a></div>
+<div id="downloads"><div class="row"><strong>Download Ride Draft</strong><span id="status" role="status">v2.1.2 · Preview</span></div><p class="row"><a id="mac" href="https://github.com/Martikk/ride-draft-downloads/releases/download/v2.1.2/Ride-Draft-2.1.2-arm64.zip">macOS · Apple silicon ZIP ↓ 281 MB</a><a id="win" href="https://github.com/Martikk/ride-draft-downloads/releases/download/v2.1.2/Ride-Draft-2.1.2-win-x64.zip">Windows · x64 ZIP ↓ 379 MB</a></p><a href="https://github.com/Martikk/ride-draft-downloads/releases">All releases and checksums ↗</a></div>
 <p>Preview builds · Mac uses an ad hoc signature without notarization. The Windows package is unsigned and has not been tested on Windows. Your system may block launch.</p><details id="setup"><summary>How do I start a ride?</summary><p>On a Mac, unzip the archive and drag Ride Draft into Applications. On Windows, extract the entire ZIP, then open Ride Draft.exe inside the Ride-Draft folder. Try Replay first. For live data, configure a separate monitor account in Settings and select your rider. Set your own weight and critical power before using race estimates.</p></details>
 <details><summary>How do I move or restore the overlay?</summary><p>Press Command + Shift + L on Mac or Ctrl + Shift + L on Windows to unlock the overlay. Use the same modifiers with H to show or hide it, or O for settings. Press R with the overlay focused to toggle Race Assistant.</p></details>
 <details><summary>Does Ride Draft control my trainer?</summary><p>No. It displays estimates and ride telemetry. Follow and Ride On are manual actions. Estimates depend on the available route and rider data.</p></details>
@@ -28,17 +28,4 @@ function draw(){
  el('line').setAttribute('d',path);el('area').setAttribute('d',path+' V106 H8Z');el('end').setAttribute('cx',x);el('end').setAttribute('cy',z)
 }
 document.addEventListener('input',draw);draw();
-async function releases(){
- const r=await fetch('https://api.github.com/repos/Martikk/ride-draft-downloads/releases?per_page=10');
- if(r.status===404){el('status').textContent='First release pending';return}
- if(!r.ok)throw Error();
- const data=(await r.json()).find(d=>!d.draft&&d.assets.some(a=>a.name.startsWith('Ride-Draft-')&&a.state==='uploaded'));
- if(!data){el('status').textContent='First release pending';return}
- for(const [id,pattern] of [['mac',/^Ride-Draft-[\d.]+-arm64\.zip$/],['win',/^Ride-Draft-[\d.]+-win-x64\.zip$/]]){
- const file=data.assets.find(a=>pattern.test(a.name)&&a.size>0&&a.state==='uploaded');
- if(file){el(id).href='https://github.com/Martikk/ride-draft-downloads/releases/download/'+encodeURIComponent(data.tag_name)+'/'+file.name;el(id).textContent+=' ZIP ↓ '+Math.ceil(file.size/1048576)+' MB'}
- }
- el('status').textContent=data.tag_name+(data.prerelease?' · Preview':'');
-}
-releases().catch(()=>el('status').textContent='Check available files under All releases');
 </script></html>
